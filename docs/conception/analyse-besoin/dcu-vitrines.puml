@@ -1,0 +1,34 @@
+@startuml ovitrine
+left to right direction
+
+actor Visiteur
+actor Administrateur
+
+rectangle "Site O'vitrine" {
+
+  (Se connecter) as UC1
+  (Gérer les projets) as UC2
+  (Accèder à la liste des projets) as UC3
+  (Accèder à un projet) as UC4
+  (Contacter l'entreprise) as UC5
+  (Voir les réseaux sociaux) as UC6
+}
+
+
+  ' Relations Visiteur
+  Visiteur --> UC3
+  Visiteur --> UC4
+  Visiteur --> UC5
+  Visiteur --> UC6
+
+  ' Relation include
+  UC2 ..> UC1 : <<include>>
+
+  ' Relations Admin
+  Administrateur --> UC1
+  Administrateur --> UC2
+
+  ' Heritage
+  Administrateur <|-- Visiteur
+
+@enduml

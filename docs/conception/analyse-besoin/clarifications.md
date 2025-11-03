@@ -1,3 +1,4 @@
+
 # Clarification du besoin 
 
 ## Idée d'outils de gestion de projet
@@ -19,15 +20,15 @@
   - User stories : en tant que... je veux... afin de...
   - UI/UX
   - BDD
-  - Spécifications techniques : 
+  - Spécifications techniques :
     - API : définir précisement les endpoints (routes) dont on a besoin
     - Déploiement : définir précisement le type d'infrastructure pour la production
 
 - Choix de la stack technique   ==> SC01E01
-  - quelle architecture ? 
-    - API + SPA ? 
+  - quelle architecture ?
+    - API + SPA ?
     - SSR = Server Side Rendering
-    - Hybride ? 
+    - Hybride ?
     - Solution pré-existante (SaaS)
     - Solution CMS
 
@@ -44,7 +45,7 @@
   - README
   - Cahier des charges
   - Schéma produits (UI/UX + BDD)
-  - UML : Unified Modeling Language 
+  - UML : Unified Modeling Language
 
 
 ## Questions ouvertes
