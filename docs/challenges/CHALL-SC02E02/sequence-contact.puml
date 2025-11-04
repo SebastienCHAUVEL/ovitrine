@@ -1,0 +1,15 @@
+@startuml sequence
+Visiteur -> Contact as "Page de contact": Consulte la page de contact
+Contact --> Visiteur: Affiche la page de contact
+
+Visiteur -> Contact: Soumet le formulaire
+Contact -> Contact: Verification des doublons de mail
+
+Contact --> Visiteur: Si mal rempli: Indique ce qu'il faut corriger
+Contact --> Visiteur: Si mail connut: Indique que le mail est connu
+Contact -> Contact: Si pas d'erreur: Enregistrement du prospect
+Contact --> Visiteur: Indique qu'un mail de confirmation a été envoyé
+
+
+
+@enduml
