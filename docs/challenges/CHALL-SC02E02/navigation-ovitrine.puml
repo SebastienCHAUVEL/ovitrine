@@ -1,0 +1,38 @@
+@startuml navigation-ovitrine
+
+' ─────────────────────────────────────────────────────────────
+'  Schéma de navigation O'vitrine
+'  Enchaînement des écrans depuis l'arrivée du visiteur
+'  jusqu'aux pages réservées à l'administrateur.
+' ─────────────────────────────────────────────────────────────
+
+state "Espace public (visiteur)" as Public {
+  state "Accueil\n(liste des projets)"      as Accueil      <<public>>
+  state "Détail projet"                     as Detail       <<public>>
+  state "Contact\n(formulaire + réseaux)"   as Contact      <<public>>
+  state "Confirmation d'envoi"              as Confirmation <<public>>
+
+  [*]          --> Accueil
+  Accueil      --> Detail        : sélection d'un projet
+  Detail       --> Accueil       : retour
+  Accueil      --> Contact       : menu Contact
+  Detail       --> Contact       : menu Contact
+  Contact      --> Confirmation  : envoi validé
+  Confirmation --> Accueil       : retour
+}
+
+state "Espace administrateur" as Admin {
+  state "Login admin"                     as Login      <<auth>>
+  state "Back-office\n(liste des projets)" as BackOffice <<admin>>
+  state "Édition d'un projet"             as Edit       <<admin>>
+
+  Login      --> BackOffice : authentification réussie
+  BackOffice --> Edit       : « Créer » / « Modifier »
+  Edit       --> BackOffice : enregistré / annulé
+}
+
+' Transitions entre les deux espaces
+Accueil    --> Login   : lien admin (footer)
+BackOffice --> Accueil : déconnexion
+
+@enduml
